@@ -2,11 +2,13 @@ import { FlatList, Pressable, StyleSheet, TextInput, View, Text } from 'react-na
 import React, { useState } from 'react'
 import { Plus } from 'lucide-react-native'
 import Tasks from '../Tasks/Tasks';
+import { useTaskStore } from '@/Stores/useTaskStore'
+
 
 export default function InputComponent() {
 
-    const [task,setTask] = useState<string>('');
-    const [taskArray,setTaskArray] = useState<string[]>([])
+    const { task, setTask } = useTaskStore();
+    const { taskArray,setTaskArray } = useTaskStore();
     function handlePress(){
         setTaskArray([...taskArray,task]);
         setTask('');
@@ -35,11 +37,9 @@ export default function InputComponent() {
       <FlatList 
         data={taskArray}
         keyExtractor={(task,idx)=>`${task}-${idx}`}
-        renderItem={({item})=>{
+        renderItem={({item,index})=>{
             return(
-                <Tasks taskName={item} />
-                    
-                
+                <Tasks taskName={item} index={index}/>
             )
         }}
       />
